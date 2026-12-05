@@ -42,10 +42,4 @@ public class BhConstants {
     public static final String STDIN_PREFIX = "i:";
     public static final String EVENT_INPUT_PREFIX = "e:";
   }
-
-  /** ファイルパスに関するパラメータ. */
-  public static class Path {
-    public static final String LOG_DIR = "Log";
-    public static final String LOG_FILE_NAME = "msg";
-  }
 }

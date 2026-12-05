@@ -16,7 +16,11 @@
 
 package net.seapanda.bunnyhop.runtime;
 
-import java.nio.file.Paths;
+import static net.seapanda.bunnyhop.runtime.BhConstants.LOG_FILE_SIZE_LIMIT;
+import static net.seapanda.bunnyhop.runtime.BhConstants.MAX_LOG_FILE_NUM;
+import static net.seapanda.bunnyhop.utility.Utility.execPath;
+
+import java.nio.file.Path;
 import java.rmi.Remote;
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
@@ -40,7 +44,6 @@ import net.seapanda.bunnyhop.runtime.socket.LocalClientSocketFactory;
 import net.seapanda.bunnyhop.runtime.socket.LocalServerSocketFactory;
 import net.seapanda.bunnyhop.runtime.socket.RemoteClientSocketFactory;
 import net.seapanda.bunnyhop.runtime.socket.RemoteServerSocketFactory;
-import net.seapanda.bunnyhop.utility.Utility;
 import net.seapanda.bunnyhop.utility.log.FileLogger;
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.CommandLineParser;
@@ -61,14 +64,13 @@ public class AppMain {
   public static void main(String[] args) {
     FileLogger logger = null;
     try {
+      Path manifestFilePath = Path.of(execPath, "Runtime", "RuntimeManifest.json");
+      RuntimeManifest manifest = RuntimeManifest.create(manifestFilePath);
       logger = new FileLogger(
-          Paths.get(Utility.execPath, BhConstants.Path.LOG_DIR, BhRuntimeInfo.getName()),
-          BhConstants.Path.LOG_FILE_NAME,
-          BhConstants.LOG_FILE_SIZE_LIMIT,
-          BhConstants.MAX_LOG_FILE_NUM);
+          manifest.log.dir, manifest.log.filePrefix, LOG_FILE_SIZE_LIMIT, MAX_LOG_FILE_NUM);
       LogManager.initialize(logger);
     } catch (Exception e) {
-      System.out.println(e);
+      System.err.println(e);
       System.exit(-1);
     }
     var options = new Options();
