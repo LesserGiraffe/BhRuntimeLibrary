@@ -65,10 +65,10 @@ public class AudioControllerImpl implements AudioController {
   /**
    * コンストラクタ.
    *
-   * @param rootPath ルートディレクトリのパス
+   * <p>{@code root} と {@code dir} 指定したパスのディレクトリが root となる.
    */
-  public AudioControllerImpl(String rootPath) {
-    this.root = Paths.get(rootPath).toAbsolutePath().normalize();
+  public AudioControllerImpl(String root, String... dir) {
+    this.root = Paths.get(root, dir).toAbsolutePath().normalize();
   }
 
   /** マイクは異なるスレッドから同時に使えないので synchronized メソッドにする. */

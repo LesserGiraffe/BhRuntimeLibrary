@@ -20,6 +20,10 @@ import java.util.List;
 import net.seapanda.bunnyhop.runtime.api.message.exception.BhProgramException;
 import net.seapanda.bunnyhop.runtime.script.ipc.StdioCmdDispatcher;
 import net.seapanda.bunnyhop.runtime.script.ipc.StdioCmdDispatcherImpl;
+import net.seapanda.bunnyhop.runtime.script.platform.AudioController;
+import net.seapanda.bunnyhop.runtime.script.platform.AudioControllerImpl;
+import net.seapanda.bunnyhop.runtime.script.platform.TextFileManager;
+import net.seapanda.bunnyhop.runtime.script.platform.TextFileManagerImpl;
 import net.seapanda.bunnyhop.utility.concurrent.SynchronizingTimer;
 
 /**
@@ -65,6 +69,24 @@ public class Factory {
    */
   public StdioCmdDispatcher newStdioCmdDispatcher(String... command) throws AgencyFailedException {
     return new StdioCmdDispatcherImpl(command);
+  }
+
+  /**
+   * {@link AudioController} オブジェクトを作成して返す.
+   *
+   * <p>{@code root} と {@code dir} 指定したパスのディレクトリが {@link AudioController} の root となる.
+   */
+  public AudioController newAudioController(String root, String... dir) {
+    return new AudioControllerImpl(root, dir);
+  }
+
+  /**
+   * {@link TextFileManager} オブジェクトを作成して返す.
+   *
+   * <p>{@code root} と {@code dir} 指定したパスのディレクトリが {@link TextFileManager} の root となる.
+   */
+  public TextFileManager newTextFileManager(String root, String... dir) {
+    return new TextFileManagerImpl(root, dir);
   }
 
   /**

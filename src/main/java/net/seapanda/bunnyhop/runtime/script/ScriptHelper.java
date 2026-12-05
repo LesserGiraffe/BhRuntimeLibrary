@@ -23,9 +23,6 @@ import net.seapanda.bunnyhop.runtime.script.debug.DebugInstrumentation;
 import net.seapanda.bunnyhop.runtime.script.io.BhTextInput;
 import net.seapanda.bunnyhop.runtime.script.io.BhTextIo;
 import net.seapanda.bunnyhop.runtime.script.io.BhTextOutput;
-import net.seapanda.bunnyhop.runtime.script.platform.AudioController;
-import net.seapanda.bunnyhop.runtime.script.platform.FileManager;
-import net.seapanda.bunnyhop.runtime.script.platform.FileManager.TextFileManager;
 import net.seapanda.bunnyhop.runtime.script.simulator.BhSimulatorCtrl;
 
 /**
@@ -37,10 +34,8 @@ public class ScriptHelper {
 
   public final BhTextIo io;
   public final BhSimulatorCtrl simulator;
-  public final AudioController audio;
   public final DebugInstrumentation debug;
   public final ScriptUtil util;
-  public final FileManager file;
   public final Factory factory;
   /** イベントに対応するイベントハンドラを解決する関数. */
   public Function<String, List<?>> eventHandlerResolver = eventName -> new ArrayList<>();
@@ -49,15 +44,11 @@ public class ScriptHelper {
   public ScriptHelper(
       BhTextInput textInput,
       BhTextOutput textOutput,
-      TextFileManager textFileManager,
       BhSimulatorCtrl simulator,
-      AudioController audio,
       DebugInstrumentation debug) {
 
     this.io = createTextIo(textInput, textOutput);
-    this.file = new FileManager(textFileManager);
     this.simulator = simulator;
-    this.audio = audio;
     this.debug = debug;
     this.util = new ScriptUtil();
     this.factory = new Factory();

@@ -34,8 +34,6 @@ import net.seapanda.bunnyhop.runtime.script.debug.BhProgramDebugger;
 import net.seapanda.bunnyhop.runtime.script.debug.DebugCmdProcessor;
 import net.seapanda.bunnyhop.runtime.script.io.BhTextInputAgent;
 import net.seapanda.bunnyhop.runtime.script.io.BhTextOutputAgent;
-import net.seapanda.bunnyhop.runtime.script.platform.AudioControllerImpl;
-import net.seapanda.bunnyhop.runtime.script.platform.TextFileManagerImpl;
 import net.seapanda.bunnyhop.runtime.script.simulator.BhSimulatorAgent;
 import net.seapanda.bunnyhop.runtime.service.LogManager;
 import net.seapanda.bunnyhop.runtime.socket.LocalClientSocketFactory;
@@ -192,19 +190,11 @@ public class AppMain {
       var simAgent = new BhSimulatorAgent(queueSet.sendNotifList());
       var textInAgent = new BhTextInputAgent(queueSet.sendRespList());
       var textOutAgent = new BhTextOutputAgent(queueSet.sendNotifList(), true);
-      String userTextDataPath = Paths.get(
-          Utility.execPath, BhConstants.Path.USER_DATA, BhConstants.Path.TEXT).toString();
-      var textFileManager = new TextFileManagerImpl(userTextDataPath);
-      String userAudioDataPath = Paths.get(
-          Utility.execPath, BhConstants.Path.USER_DATA, BhConstants.Path.AUDIO).toString();
-      var audioCtrl = new AudioControllerImpl(userAudioDataPath);
       var debugger = new BhProgramDebugger(queueSet.sendNotifList());
       var helper = new ScriptHelper(
           textInAgent,
           textOutAgent,
-          textFileManager,
           simAgent,
-          audioCtrl,
           debugger);
       var executor = new JsBhProgramExecutor(helper);
       var shell = new BhProgramShell(queueSet, executor, textInAgent, textOutAgent);
@@ -227,20 +217,12 @@ public class AppMain {
     var simAgent = new BhSimulatorAgent(queueSet.sendNotifList());
     var textInAgent = new BhTextInputAgent(queueSet.sendRespList());
     var textOutAgent = new BhTextOutputAgent(queueSet.sendNotifList(), false);
-    String userTextDataPath = Paths.get(
-        Utility.execPath, BhConstants.Path.USER_DATA, BhConstants.Path.TEXT).toString();
-    var textFileManager = new TextFileManagerImpl(userTextDataPath);
-    String userAudioDataPath = Paths.get(
-        Utility.execPath, BhConstants.Path.USER_DATA, BhConstants.Path.AUDIO).toString();
-    var audioCtrl = new AudioControllerImpl(userAudioDataPath);
     var debugger = new BhProgramDebugger(queueSet.sendNotifList());
     var debugCmdProcessor = new DebugCmdProcessor(debugger, queueSet.sendRespList());
     var helper = new ScriptHelper(
         textInAgent,
         textOutAgent,
-        textFileManager,
         simAgent,
-        audioCtrl,
         debugger);
     var executor = new JsBhProgramExecutor(helper);
     var facade = new BhRuntimeFacadeImpl(

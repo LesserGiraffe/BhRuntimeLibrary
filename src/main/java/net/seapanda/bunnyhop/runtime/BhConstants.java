@@ -47,11 +47,5 @@ public class BhConstants {
   public static class Path {
     public static final String LOG_DIR = "Log";
     public static final String LOG_FILE_NAME = "msg";
-    /** BhProgram によって作成されたデータを格納する場所のルートディレクトリの名前. */
-    public static final String USER_DATA = "UserData";
-    /** BhProgram によって作成されたテキストデータを格納するディレクトリの名前. */
-    public static final String TEXT = "Text";
-    /** BhProgram によって作成された音声データを格納するディレクトリの名前. */
-    public static final String AUDIO = "Audio";
   }
 }

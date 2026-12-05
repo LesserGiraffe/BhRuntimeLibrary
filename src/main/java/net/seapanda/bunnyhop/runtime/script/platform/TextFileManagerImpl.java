@@ -28,7 +28,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.seapanda.bunnyhop.runtime.script.PerItemLock;
-import net.seapanda.bunnyhop.runtime.script.platform.FileManager.TextFileManager;
 
 /**
  * テキストデータの保存と読み出しのための機能を提供するクラス.
@@ -44,10 +43,10 @@ public class TextFileManagerImpl implements TextFileManager {
   /**
    * コンストラクタ.
    *
-   * @param rootPath このパス以下にファイルを保存する.
+   * <p>{@code root} と {@code dir} 指定したパスのディレクトリが root となる.
    */
-  public TextFileManagerImpl(String rootPath) {
-    this.root = Paths.get(rootPath).toAbsolutePath().normalize();
+  public TextFileManagerImpl(String root, String... dir) {
+    this.root = Paths.get(root, dir).toAbsolutePath().normalize();
   }
 
   @Override
