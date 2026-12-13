@@ -8,7 +8,8 @@ build
 mlib
 bin
 google-java-format_windows-x86-64.exe
-/App
+/App/Jlib
+/App/Log
 /BhRuntime
 /out
 /BhRuntimeLibrary.iml
